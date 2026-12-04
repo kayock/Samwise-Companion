@@ -1,4 +1,11 @@
-# Known Limitations — Samwise Companion v0.1.4
+# Known Limitations — Samwise Companion 0.2.0rc2
+
+- Audible playback cannot be made exactly-once across arbitrary OS/process
+  crashes. Recovery suppresses replay and records an uncertain outcome.
+- `speech_stop` controls local Windows playback only. Kayock Voice does not
+  expose remote synthesis cancellation.
+- Automated playback completion and human-confirmed audibility are separate
+  facts. The application never infers the latter.
 
 Platform and evidence scope: Windows is primary, Ubuntu secondary. POSIX modes refer only to Ubuntu; Windows uses filesystem ACLs. The corrective report and current qualification logs supersede prior developer claims. No actual Samwise Dot or real Ollama inference was used in this qualification.
 

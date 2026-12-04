@@ -1,4 +1,4 @@
-# API Reference — Samwise Companion v0.1.4
+# API Reference — Samwise Companion 0.2.0rc2
 
 Platform and evidence scope: Windows is primary, Ubuntu secondary. POSIX modes refer only to Ubuntu; Windows uses filesystem ACLs. The corrective report and current qualification logs supersede prior developer claims. No actual Samwise Dot or real Ollama inference was used in this qualification.
 
@@ -32,7 +32,7 @@ or cancels a job or message. These endpoints are not zero-write health probes.
 ### `GET /api/health`
 ```json
 {"ok": true, "status": "healthy", "app": "Samwise Companion", "vendor": "Kayock",
- "version": "0.1.4", "schema_version": 2, "time": "2026-12-04T04:01:22.100+00:00",
+ "version": "0.2.0rc2", "schema_version": 2, "time": "2026-12-04T04:01:22.100+00:00",
         "diagnostics": {"evidence_write_failures": 0, "job_event_write_failures": 0, "audit_write_failures": 0},
  "uptime_seconds": 12.4, "binding": "http://127.0.0.1:8787",
  "jobs": {"queued": 0, "running": 0, "pending-approval": 0, "completed": 2,
@@ -42,7 +42,7 @@ or cancels a job or message. These endpoints are not zero-write health probes.
 
 ### `GET /api/version`
 ```json
-{"ok": true, "app": "Samwise Companion", "vendor": "Kayock", "version": "0.1.4",
+{"ok": true, "app": "Samwise Companion", "vendor": "Kayock", "version": "0.2.0rc2",
  "schema_version": 2}
 ```
 

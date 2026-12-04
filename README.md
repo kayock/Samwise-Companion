@@ -1,10 +1,10 @@
-# Samwise Companion by Kayock 0.2.0 Release Candidate
+# Samwise Companion by Kayock 0.2.0rc2
 
-A loopback-only browser dashboard and persistent SQLite job queue. Version 0.2.0 adds Kayock Voice discovery, durable WAV synthesis jobs, browser audio retrieval, and opt-in native Windows speaker playback. Windows is the primary target; Ubuntu is secondary. No WSL, Docker, paid API, model download or cloud account is required. The optional local Ollama adapter and automatic speaker playback are disabled by default. Unattended Samwise Dot operation is not yet claimed.
+A loopback-only browser dashboard and persistent SQLite job queue. Version 0.2.0rc2 adds Kayock Voice discovery, durable WAV synthesis jobs, browser audio retrieval, and opt-in native Windows speaker playback. Windows is the primary target; Ubuntu is secondary. No WSL, Docker, paid API, model download or cloud account is required. The optional local Ollama adapter and automatic speaker playback are disabled by default. Unattended Samwise Dot operation is not yet claimed.
 
 ## Before running
 
-Extract the ZIP into a **new directory**. Compare its external SHA-256 first; then `cd samwise-companion-0.2.0-rc1` and run `python -I tools/verify_release.py` **before** creating a virtual environment there. The manifest checks for missing, modified **and extra** files. A checksum detects differences; it is not a publisher signature.
+Extract the ZIP into a **new directory**. Compare its external SHA-256 first; then `cd samwise-companion-0.2.0-rc2` and run `python -I tools/verify_release.py` **before** creating a virtual environment there. The manifest checks for missing, modified **and extra** files. A checksum detects differences; it is not a publisher signature. `0.2.0rc2` is the canonical PEP 440 runtime/package version; `v0.2.0-rc2` is the Git tag and release label.
 
 Use a private per-user directory on a local filesystem, not a network share, shared machine account or cloud-synced folder. Start in the foreground as an ordinary user. Do not run elevated. No service is needed. Stop the foreground server with Ctrl+C and wait for shutdown before moving data or changing releases.
 

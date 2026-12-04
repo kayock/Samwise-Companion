@@ -229,3 +229,11 @@ change; contracts were updated only where a finding mandates a behavior change).
 - Automatic speaker playback remains disabled by default and is explicitly configurable.
 - Recovery suppresses repeat audible playback after a pre-play marker is persisted.
 
+# 0.2.0rc2
+
+- SW-075: reject truncated, malformed, empty, oversized, overlong and unsupported WAV responses by checking physical RIFF/chunk/frame lengths.
+- SW-076: bind playback state and crash recovery suppression to the persistent job id, independent of regenerated audio bytes.
+- SW-077: report completed, stopped, interrupted, failed and uncertain playback separately.
+- SW-078: coordinate the single Windows speaker across processes with SQLite ownership leases and targeted stop requests.
+- SW-079: use canonical PEP 440 runtime version `0.2.0rc2` and Git/release label `v0.2.0-rc2`.
+

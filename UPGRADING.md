@@ -6,6 +6,16 @@ Use a private working directory you control. No elevation, activation, scheduled
 
 Choose a **new, absent** local data path outside the release. Do not create the leaf yourself. The installer will create it privately, or recognize an already validated data directory from v0.1.3 or v0.1.4. It refuses to claim an existing unmarked directory, even an empty one, or repair its permissions. On Windows use a fixed local volume with private ACL support and a suitably private parent (CPython 3.13+ supports private directory creation with mode `0700`). On POSIX, links and unsafe ownership/modes are refused.
 
+## v0.1.4 to 0.2.0rc2
+
+1. Stop v0.1.4 and make a SQLite-consistent backup of its private data directory.
+2. Extract 0.2.0rc2 into a new application directory and verify `MANIFEST.sha256`.
+3. Point the new release at the existing data directory and start it in the foreground.
+4. Verify `/api/version` reports `0.2.0rc2`, then test messages, an echo job, voice discovery, and speech with `play:false` before enabling speakers.
+5. To roll back, stop RC2 completely and launch the preserved v0.1.4 directory against the same data. The additive playback table is ignored by v0.1.4; no schema downgrade is required.
+
+An isolated qualification preserved a v0.1.4 message through RC2 open and a subsequent v0.1.4 rollback. Never run both releases against the data directory simultaneously during an upgrade or rollback.
+
 Windows PowerShell, from the verified release:
 
 ```powershell

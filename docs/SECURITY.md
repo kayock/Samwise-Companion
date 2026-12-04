@@ -1,4 +1,4 @@
-# Security Documentation — Samwise Companion v0.1.4
+# Security Documentation — Samwise Companion 0.2.0rc2
 
 Platform and evidence scope: Windows is primary, Ubuntu secondary. POSIX modes refer only to Ubuntu; Windows uses filesystem ACLs. The corrective report and current qualification logs supersede prior developer claims. No actual Samwise Dot or real Ollama inference was used in this qualification.
 

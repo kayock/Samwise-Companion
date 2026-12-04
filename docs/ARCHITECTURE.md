@@ -1,4 +1,11 @@
-# Architecture — Samwise Companion by Kayock v0.1.4
+# Architecture — Samwise Companion by Kayock 0.2.0rc2
+
+Kayock speech uses the existing persistent job engine. Synthesis produces a
+validated WAV in the private data directory. SQLite `playback_operations`
+coordinates one native Windows speaker owner across worker processes and binds
+recovery state to the logical job id. A started operation left by a crash is
+reported `uncertain` and never replayed automatically; exactly-once audibility
+is not claimed.
 
 Platform and evidence scope: Windows is primary, Ubuntu secondary. POSIX modes refer only to Ubuntu; Windows uses filesystem ACLs. The corrective report and current qualification logs supersede prior developer claims. No actual Samwise Dot or real Ollama inference was used in this qualification.
 

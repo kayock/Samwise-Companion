@@ -13,6 +13,8 @@ description: >
 
 # Samwise Companion (by Kayock) — skill for the Samwise Dot
 
+Release: `0.2.0rc2` (Git tag `v0.2.0-rc2`).
+
 ## Purpose
 
 Samwise is the cloud reasoning assistant. **Samwise Companion** is the local
@@ -140,8 +142,10 @@ The `play` field may be true only when the human has explicitly enabled
 terminal. A completed result distinguishes synthesis, native playback completion,
 and `human_confirmed_audible`. Never infer human audibility from an API result.
 Retries must reuse the exact same idempotency key and payload to prevent duplicate
-speech. `speech_stop` stops only the local Windows player; never claim it cancelled
-generation on Kayock Voice.
+speech. Recovery after a crash suppresses uncertain replays and reports the audible
+outcome as `uncertain`; exactly-once audible delivery is not claimed. `speech_stop`
+accepts an optional logical speech `job_id`, stops only that local Windows playback,
+and never claims it cancelled generation on Kayock Voice.
 
 ## Challenge-response proof (expected of you)
 
