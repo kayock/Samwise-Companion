@@ -285,6 +285,33 @@ async def job_cancel(request: Request, job_id: str):
                 "job": s.engine.to_dict_with_approval(row)})
 
 
+@router.get("/api/voice/status")
+async def voice_status(request: Request):
+    s = _state(request)
+    health = await s.voice.health()
+    try:
+        voices = await s.voice.voices()
+        discovery_error = None
+    except Exception as exc:
+        voices, discovery_error = [], str(exc)
+    return _ok({"health": health, "voices": voices,
+                "default_voice": s.settings.kayock_voice_default_voice,
+                "auto_play_enabled": s.settings.kayock_auto_play_enabled,
+                "discovery_error": discovery_error})
+
+
+@router.get("/api/voice/audio/{filename}")
+async def voice_audio(request: Request, filename: str):
+    if not re.fullmatch(r"speech-[0-9a-f]{24}\.wav", filename):
+        return _err(404, "not_found", "unknown audio file")
+    path = _state(request).voice.audio_dir / filename
+    if not path.is_file():
+        return _err(404, "not_found", "unknown audio file")
+    from fastapi.responses import FileResponse
+    return FileResponse(path, media_type="audio/wav", filename=filename,
+                        headers={"Content-Disposition": f'inline; filename="{filename}"'})
+
+
 # ---------------------------------------------------------------------------
 # Adapters
 # ---------------------------------------------------------------------------

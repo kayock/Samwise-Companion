@@ -221,3 +221,11 @@ change; contracts were updated only where a finding mandates a behavior change).
   packaging. Verified evidence: real Dot fetched Ollama `/api/version`
   (`{"version":"0.32.15"}`) through its authorized browser; Dot browser POST,
   forms, session persistence, audio and unattended access remained unverified.
+# 0.2.0-rc1
+
+- Added Kayock Voice health and runtime voice discovery.
+- Added durable, idempotent `speech` and `speech_stop` jobs.
+- Added validated WAV persistence, browser retrieval, native Windows playback and cleanup.
+- Automatic speaker playback remains disabled by default and is explicitly configurable.
+- Recovery suppresses repeat audible playback after a pre-play marker is persisted.
+

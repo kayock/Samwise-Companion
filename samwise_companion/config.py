@@ -52,6 +52,9 @@ HARD_CAPS = {
     "ollama_health_timeout_seconds": 30.0,
     "ollama_job_timeout_seconds": 1800.0,
     "ollama_max_prompt_chars": 1_000_000,
+    "kayock_voice_timeout_seconds": 300.0,
+    "kayock_voice_max_chars": 100_000,
+    "kayock_audio_retention_seconds": 30 * 24 * 3600,
 }
 
 
@@ -96,6 +99,15 @@ class Settings:
     ollama_health_timeout_seconds: float = 3.0
     ollama_job_timeout_seconds: float = 120.0
     ollama_max_prompt_chars: int = 8000
+
+    # Kayock Voice (remote synthesis; local Windows playback is opt-in)
+    kayock_voice_url: str = "http://10.0.0.45:8768/v1"
+    kayock_voice_default_voice: str = "picard"
+    kayock_voice_model: str = "tts-1"
+    kayock_voice_timeout_seconds: float = 60.0
+    kayock_voice_max_chars: int = 20_000
+    kayock_auto_play_enabled: bool = False
+    kayock_audio_retention_seconds: int = 7 * 24 * 3600
 
     # ------------------------------------------------------------------
     @property
@@ -255,6 +267,12 @@ def validate_settings(settings: Settings) -> None:
           lo=1.0, hi=HARD_CAPS["ollama_job_timeout_seconds"])
     check("ollama_max_prompt_chars", settings.ollama_max_prompt_chars,
           lo=1, hi=HARD_CAPS["ollama_max_prompt_chars"])
+    check("kayock_voice_timeout_seconds", settings.kayock_voice_timeout_seconds,
+          lo=1, hi=HARD_CAPS["kayock_voice_timeout_seconds"])
+    check("kayock_voice_max_chars", settings.kayock_voice_max_chars,
+          lo=1, hi=HARD_CAPS["kayock_voice_max_chars"])
+    check("kayock_audio_retention_seconds", settings.kayock_audio_retention_seconds,
+          lo=60, hi=HARD_CAPS["kayock_audio_retention_seconds"])
 
     # Cross-field relationships (SW-008)
     if settings.job_backoff_max_seconds < settings.job_backoff_base_seconds:
@@ -283,6 +301,11 @@ def validate_settings(settings: Settings) -> None:
             raise ValueError
     except ValueError as exc:
         raise SettingsError("ollama_base_url: invalid port") from exc
+    from samwise_companion.voice import validate_endpoint
+    try:
+        validate_endpoint(settings.kayock_voice_url)
+    except ValueError as exc:
+        raise SettingsError(str(exc)) from exc
 
 
 def resolve_data_dir(*, explicit: str | Path | None = None) -> Path:
@@ -350,6 +373,9 @@ def load_settings(
         "SAMWISE_OLLAMA_URL": "ollama_base_url",
         "SAMWISE_OLLAMA_ENABLED": "ollama_enabled",
         "SAMWISE_MAX_BODY_BYTES": "max_body_bytes",
+        "SAMWISE_KAYOCK_VOICE_URL": "kayock_voice_url",
+        "SAMWISE_KAYOCK_VOICE": "kayock_voice_default_voice",
+        "SAMWISE_KAYOCK_AUTO_PLAY": "kayock_auto_play_enabled",
     }
     for env_key, attr in env_map.items():
         raw = os.environ.get(env_key)

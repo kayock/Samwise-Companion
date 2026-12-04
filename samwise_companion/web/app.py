@@ -39,6 +39,7 @@ from samwise_companion.jobs.engine import (
 from samwise_companion.jobs.tasks import build_default_registry
 from samwise_companion.security import audit, ensure_setup_token
 from samwise_companion.version import APP_NAME, APP_VENDOR, __version__
+from samwise_companion.voice import VoiceService
 from samwise_companion.web.deps import (
     STATIC_DIR,
     TEMPLATES_DIR,
@@ -165,6 +166,9 @@ def create_app(settings: Settings | None = None, *, http_client=None) -> FastAPI
         return flag.strip().lower() in {"1", "true", "yes", "on"}
 
     registry = build_default_registry()
+    voice = VoiceService(settings, db)
+    registry.register(voice.speech_spec())
+    registry.register(voice.stop_spec())
     adapters = AdapterRegistry()
     ollama = OllamaAdapter(settings, http=http_client, enabled_fn=ollama_enabled)
     ollama.attach_db(db)
@@ -200,6 +204,7 @@ def create_app(settings: Settings | None = None, *, http_client=None) -> FastAPI
         finally:
             await engine.stop()  # releases owned leases gracefully (SW-003)
             await ollama.shutdown()
+            await voice.close()
             db.close()
 
     app = FastAPI(
@@ -220,6 +225,7 @@ def create_app(settings: Settings | None = None, *, http_client=None) -> FastAPI
         registry=registry,
         adapters=adapters,
         ollama=ollama,
+        voice=voice,
         templates=templates,
         started_at=datetime.now(timezone.utc),
         ollama_enabled_fn=ollama_enabled,
