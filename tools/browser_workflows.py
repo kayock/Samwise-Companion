@@ -27,7 +27,7 @@ def workflows(browser, base, js):
         page.on("pageerror", lambda exc: errors.append(str(exc)))
         page.set_default_timeout(10000)
         assert page.goto("/").ok
-        assert context.request.get("/api/version").json()["version"] == "0.2.0rc2"
+        assert context.request.get("/api/version").json()["version"] == "0.2.0"
         page.goto("/lab/session")
         page.reload()
         expect(page.get_by_text("session retained", exact=True).first).to_be_visible()

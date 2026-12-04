@@ -1,4 +1,4 @@
-# Known Limitations — Samwise Companion 0.2.0rc2
+# Known Limitations — Samwise Companion 0.2.0
 
 - Audible playback cannot be made exactly-once across arbitrary OS/process
   crashes. Recovery suppresses replay and records an uncertain outcome.
@@ -7,7 +7,9 @@
 - Automated playback completion and human-confirmed audibility are separate
   facts. The application never infers the latter.
 
-Platform and evidence scope: Windows is primary, Ubuntu secondary. POSIX modes refer only to Ubuntu; Windows uses filesystem ACLs. The corrective report and current qualification logs supersede prior developer claims. No actual Samwise Dot or real Ollama inference was used in this qualification.
+Platform and evidence scope: Windows is primary, Ubuntu secondary. POSIX modes refer only to Ubuntu; Windows uses filesystem ACLs. Actual attended Dot speech acceptance is recorded in `RELEASE-0.2.0.md`; real Ollama inference was not qualified.
+
+The stable acceptance proves attended browser-mediated speech submission and playback. It does not prove unattended speech, microphone integration, wake-word handling, continuous live conversation, or exactly-once delivery across every possible OS failure. The provider identifier `father_fox` was selectable but sounded like Adam during acceptance; it is documented as an observed mapping, not qualified as a distinct voice.
 
 Read this before trusting anything the release appears to promise.
 

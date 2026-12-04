@@ -1,6 +1,6 @@
-# Security Documentation — Samwise Companion 0.2.0rc2
+# Security Documentation — Samwise Companion 0.2.0
 
-Platform and evidence scope: Windows is primary, Ubuntu secondary. POSIX modes refer only to Ubuntu; Windows uses filesystem ACLs. The corrective report and current qualification logs supersede prior developer claims. No actual Samwise Dot or real Ollama inference was used in this qualification.
+Platform and evidence scope: Windows is primary, Ubuntu secondary. POSIX modes refer only to Ubuntu; Windows uses filesystem ACLs. Actual attended Dot speech acceptance is recorded in `RELEASE-0.2.0.md`; real Ollama inference and unattended conversational operation were not qualified.
 
 ## 1. Threat model
 

@@ -13,7 +13,7 @@ description: >
 
 # Samwise Companion (by Kayock) — skill for the Samwise Dot
 
-Release: `0.2.0rc2` (Git tag `v0.2.0-rc2`).
+Release: `0.2.0` (Git tag `v0.2.0`).
 
 ## Purpose
 
@@ -135,7 +135,7 @@ accepts a task kind and a JSON payload without any JavaScript.
 ## Kayock speech
 
 Read `GET /api/voice/status` before speaking. Submit a normal durable job:
-`{"kind":"speech","payload":{"text":"...","voice":"picard","play":true},"idempotency_key":"speech-unique-key"}`.
+`{"kind":"speech","payload":{"text":"...","voice":"federation_computer","play":true},"idempotency_key":"speech-unique-key"}`.
 The `play` field may be true only when the human has explicitly enabled
 `kayock_auto_play_enabled` in `settings.json`; otherwise request synthesis with
 `play:false` and use the returned `audio_url` in the browser. Poll the job until
@@ -191,6 +191,16 @@ and never claims it cancelled generation on Kayock Voice.
 
 Never mark a capability "working" without a stored record (message id, job id,
 challenge result, or evidence row) proving it.
+
+Stable acceptance evidence: the actual Dot completed persistent speech job
+`job_22c1105155ae476e8e4f08125ed7fc79` with Picard synthesis, 6.269 seconds of
+native Windows playback, separate human confirmation of audibility, and an
+identical retry that did not play twice. Alternative voices remain selectable
+per job. Eric's cloned voice was heard successfully. `father_fox` was selectable
+but sounded like Adam and is only an observed provider mapping, not a separately
+qualified voice. The configured default is `federation_computer`. This attended
+result does not qualify unattended speech, microphone input, or continuous
+conversation.
 
 ## Integration acceptance tests (for the real Dot)
 

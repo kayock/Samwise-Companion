@@ -102,7 +102,7 @@ class Settings:
 
     # Kayock Voice (remote synthesis; local Windows playback is opt-in)
     kayock_voice_url: str = "http://10.0.0.45:8768/v1"
-    kayock_voice_default_voice: str = "picard"
+    kayock_voice_default_voice: str = "federation_computer"
     kayock_voice_model: str = "tts-1"
     kayock_voice_timeout_seconds: float = 60.0
     kayock_voice_max_chars: int = 20_000

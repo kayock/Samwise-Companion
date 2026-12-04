@@ -5,7 +5,6 @@ import io
 import wave
 import struct
 import threading
-import time
 import subprocess
 import sys
 import json
@@ -15,6 +14,12 @@ import pytest
 
 from samwise_companion.jobs.engine import PayloadError
 from samwise_companion.voice import VoiceService, normalize_base, validate_wav
+
+
+def test_voice_audio_filename_validation(client):
+    response = client.get("/api/voice/audio/not-a-speech-file.wav")
+    assert response.status_code == 404
+    assert response.json()["error"] == "not_found"
 
 
 def wav_bytes() -> bytes:

@@ -10,8 +10,8 @@ APP_VENDOR = "Kayock"
 APP_ID = "samwise-companion"
 
 #: Human-readable application version (this release).
-__version__ = "0.2.0rc2"
-RELEASE_TAG = "v0.2.0-rc2"
+__version__ = "0.2.0"
+RELEASE_TAG = "v0.2.0"
 
 #: Bump when the SQLite schema or capability-directory contract changes.
 #: v2 (0.1.1): worker-lease columns + payload fingerprints + approval_requests.
