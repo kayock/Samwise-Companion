@@ -128,6 +128,19 @@ CREATE TABLE IF NOT EXISTS job_events (
 );
 CREATE INDEX IF NOT EXISTS idx_job_events_job ON job_events(job_id);
 
+CREATE TABLE IF NOT EXISTS playback_operations (
+    job_id           TEXT PRIMARY KEY,
+    state            TEXT NOT NULL,
+    owner_token      TEXT,
+    lease_expires_at TEXT,
+    stop_requested   INTEGER NOT NULL DEFAULT 0,
+    started_at       TEXT,
+    finished_at      TEXT,
+    detail           TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_playback_active
+    ON playback_operations(state, lease_expires_at);
+
 CREATE TABLE IF NOT EXISTS audit_log (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     created_at TEXT NOT NULL,

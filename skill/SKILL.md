@@ -5,13 +5,15 @@ description: >
   Samwise Dot. Use this skill to operate the Companion dashboard through the
   Dot's authorized local browser: run the Phase 0 Integration Laboratory,
   submit persistent messages and challenge-responses, create durable jobs
-  (echo, text transform, delayed completion), retrieve results, and check the
+  (echo, text transform, delayed completion and Kayock speech), retrieve results, and check the
   optional Ollama adapter. Read-only GETs are public; every POST needs a
   session CSRF token obtained from any page. Sensitive operations require a
   human approval PIN and must be left pending when no human is present.
 ---
 
 # Samwise Companion (by Kayock) — skill for the Samwise Dot
+
+Release: `0.2.0` (Git tag `v0.2.0`).
 
 ## Purpose
 
@@ -55,6 +57,10 @@ results. It also tells you what you must **never** attempt.
 | Audio test | GET | `/lab/audio/test-tone.wav` | human judges playback |
 | Evidence viewer | GET | `/api/lab/evidence` | timestamped records |
 | Adapter check | POST | `/api/adapters/ollama/check` | read-only probe |
+| Voice status and discovery | GET | `/api/voice/status` | service health, voices, default and playback policy |
+| Persistent speech | POST | `/api/jobs` with `kind: speech` | payload: `text`, `voice`, `play`; idempotency strongly recommended |
+| Generated WAV | GET | `/api/voice/audio/{filename}` | browser playback/download of a completed speech result |
+| Stop local playback | POST | `/api/jobs` with `kind: speech_stop` | does not cancel remote synthesis |
 
 The authoritative list is `/api/capabilities`. If a capability shows
 `available: false`, do not attempt it and do not try to enable it yourself.
@@ -126,6 +132,21 @@ accepts a task kind and a JSON payload without any JavaScript.
 4. The HTML twin of this data is `/tasks/{id}` (auto-refreshes while active)
    and `/results`.
 
+## Kayock speech
+
+Read `GET /api/voice/status` before speaking. Submit a normal durable job:
+`{"kind":"speech","payload":{"text":"...","voice":"federation_computer","play":true},"idempotency_key":"speech-unique-key"}`.
+The `play` field may be true only when the human has explicitly enabled
+`kayock_auto_play_enabled` in `settings.json`; otherwise request synthesis with
+`play:false` and use the returned `audio_url` in the browser. Poll the job until
+terminal. A completed result distinguishes synthesis, native playback completion,
+and `human_confirmed_audible`. Never infer human audibility from an API result.
+Retries must reuse the exact same idempotency key and payload to prevent duplicate
+speech. Recovery after a crash suppresses uncertain replays and reports the audible
+outcome as `uncertain`; exactly-once audible delivery is not claimed. `speech_stop`
+accepts an optional logical speech `job_id`, stops only that local Windows playback,
+and never claims it cancelled generation on Kayock Voice.
+
 ## Challenge-response proof (expected of you)
 
 1. On `/lab#challenge`, press **Step A** to issue a challenge; the browser
@@ -171,6 +192,16 @@ accepts a task kind and a JSON payload without any JavaScript.
 Never mark a capability "working" without a stored record (message id, job id,
 challenge result, or evidence row) proving it.
 
+Stable acceptance evidence: the actual Dot completed persistent speech job
+`job_22c1105155ae476e8e4f08125ed7fc79` with Picard synthesis, 6.269 seconds of
+native Windows playback, separate human confirmation of audibility, and an
+identical retry that did not play twice. Alternative voices remain selectable
+per job. Eric's cloned voice was heard successfully. `father_fox` was selectable
+but sounded like Adam and is only an observed provider mapping, not a separately
+qualified voice. The configured default is `federation_computer`. This attended
+result does not qualify unattended speech, microphone input, or continuous
+conversation.
+
 ## Integration acceptance tests (for the real Dot)
 
 Perform in order and record each result with the stored evidence id:
@@ -190,6 +221,11 @@ Perform in order and record each result with the stored evidence id:
    `/lab/audio/test-tone.wav`.
 10. Negative test (expected failure): POST without the CSRF header → 403.
     Report it as the correct security behavior.
+11. With the human present and automatic playback explicitly enabled, submit one
+    short `speech` job, poll it to completion, retrieve it again, and ask the human
+    whether it was audible. Record automated completion and human confirmation as
+    separate facts. Re-submit the identical idempotency key and verify no second
+    audible playback occurs.
 
 Write outcomes into `docs/ACCEPTANCE.md` (manual procedure section). The
 release gate passes only if steps 1–8 all leave genuine server-side records.

@@ -14,7 +14,7 @@ from pathlib import Path
 from fastapi import APIRouter, Request
 from fastapi.responses import PlainTextResponse, RedirectResponse
 
-from samwise_companion.jobs.engine import ApprovalError
+from samwise_companion.jobs.engine import AdapterDisabledError, ApprovalError, PayloadError
 from samwise_companion.security import (audit, consume_setup_token, delete_session, hash_pin,
                                         session_reference, verify_pin, verify_setup_token)
 from samwise_companion.web.deps import error_response, page_response, require_csrf
@@ -148,6 +148,44 @@ async def results_page(request: Request):
         completed=[s.engine.to_dict(r) for r in completed],
         failed=[s.engine.to_dict(r) for r in failed],
     )
+
+
+@router.get("/voice")
+async def voice_page(request: Request):
+    s = _state(request)
+    health = await s.voice.health()
+    try:
+        voices, discovery_error = await s.voice.voices(), ""
+    except Exception as exc:
+        voices, discovery_error = [], str(exc)
+    return page_response(request, s.templates, s.db, s.settings, "voice.html",
+                         health=health, voices=voices, discovery_error=discovery_error,
+                         cfg=s.settings)
+
+
+@router.post("/voice/speak")
+async def voice_speak(request: Request):
+    s = _state(request)
+    session = await require_csrf(request, s.db, s.settings)
+    form = await request.form()
+    text, voice = str(form.get("text", "")), str(form.get("voice", ""))
+    play = str(form.get("play", "")).lower() in {"1", "true", "on", "yes"}
+    key = str(form.get("idempotency_key", "")).strip() or None
+    try:
+        row, _ = s.engine.submit("speech", {"text": text, "voice": voice, "play": play},
+                                 idempotency_key=key, source="form", session_id=session.id[:16])
+    except (PayloadError, AdapterDisabledError) as exc:
+        return error_response(request, s.templates, s.db, s.settings, status_code=422,
+                              title="Speech request refused", message=str(exc), back_href="/voice")
+    return RedirectResponse(f"/tasks/{row['id']}", status_code=303)
+
+
+@router.post("/voice/stop")
+async def voice_stop(request: Request):
+    s = _state(request)
+    session = await require_csrf(request, s.db, s.settings)
+    row, _ = s.engine.submit("speech_stop", {}, source="form", session_id=session.id[:16])
+    return RedirectResponse(f"/tasks/{row['id']}", status_code=303)
 
 
 # ---------------------------------------------------------------------------

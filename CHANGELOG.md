@@ -221,3 +221,28 @@ change; contracts were updated only where a finding mandates a behavior change).
   packaging. Verified evidence: real Dot fetched Ollama `/api/version`
   (`{"version":"0.32.15"}`) through its authorized browser; Dot browser POST,
   forms, session persistence, audio and unattended access remained unverified.
+# 0.2.0-rc1
+
+- Added Kayock Voice health and runtime voice discovery.
+- Added durable, idempotent `speech` and `speech_stop` jobs.
+- Added validated WAV persistence, browser retrieval, native Windows playback and cleanup.
+- Automatic speaker playback remains disabled by default and is explicitly configurable.
+- Recovery suppresses repeat audible playback after a pre-play marker is persisted.
+
+# 0.2.0rc2
+
+- SW-075: reject truncated, malformed, empty, oversized, overlong and unsupported WAV responses by checking physical RIFF/chunk/frame lengths.
+- SW-076: bind playback state and crash recovery suppression to the persistent job id, independent of regenerated audio bytes.
+- SW-077: report completed, stopped, interrupted, failed and uncertain playback separately.
+- SW-078: coordinate the single Windows speaker across processes with SQLite ownership leases and targeted stop requests.
+- SW-079: use canonical PEP 440 runtime version `0.2.0rc2` and Git/release label `v0.2.0-rc2`.
+
+# 0.2.0
+
+- Promoted the qualified RC2 implementation without architectural changes.
+- Recorded actual Samwise Dot acceptance for persistent Picard synthesis, 6.269 seconds of native Windows playback, separate human audibility confirmation, and idempotent retry without duplicate playback (job `job_22c1105155ae476e8e4f08125ed7fc79`).
+- Recorded successful alternative-voice selection and Eric cloned-voice playback without changing a job's explicit voice semantics.
+- Recorded Father Fox as an observed provider mapping that sounded like Adam; it is not separately qualified as a distinct voice.
+- Set the default provider voice identifier to `federation_computer` while retaining per-job alternative voice selection.
+- Preserved approval, CSRF, localhost, idempotency, and recovery safeguards. Unattended speech, microphone integration, and continuous live conversation remain unqualified.
+

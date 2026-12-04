@@ -7,7 +7,7 @@ from samwise_companion.version import SCHEMA_VERSION, __version__, version_strin
 
 
 def test_package_version():
-    assert samwise_companion.__version__ == __version__ == "0.1.4"
+    assert samwise_companion.__version__ == __version__ == "0.2.0"
     assert samwise_companion.APP_NAME == "Samwise Companion"
     assert samwise_companion.APP_VENDOR == "Kayock"
 
